@@ -2077,6 +2077,139 @@ string b(Object operation) =>
               (string_literal_content))))))))
 
 ================================================================================
+switch expression with member access patterns
+================================================================================
+
+string GetResourceName(string identifierType)
+{
+    return identifierType switch
+    {
+        CommonConstants.IDENTIFIERS0 => CommonResources.Identifier1,
+        CommonConstants.IDENTIFIERS1 => CommonResources.Identifier2,
+        CommonConstants.IDENTIFIERS2 => CommonResources.Identifier3,
+        CommonConstants.IDENTIFIERS3 => CommonResources.Identifier4,
+        CommonConstants.IDENTIFIERS4 => CommonResources.Identifier5,
+        var _ => customIdentifier.Caption
+    };
+}
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  (global_statement
+    (local_function_statement
+      type: (predefined_type)
+      name: (identifier)
+      parameters: (parameter_list
+        (parameter
+          type: (predefined_type)
+          name: (identifier)))
+      body: (block
+        (return_statement
+          (switch_expression
+            (identifier)
+            (switch_expression_arm
+              (constant_pattern
+                (member_access_expression
+                  expression: (identifier)
+                  name: (identifier)))
+              (member_access_expression
+                expression: (identifier)
+                name: (identifier)))
+            (switch_expression_arm
+              (constant_pattern
+                (member_access_expression
+                  expression: (identifier)
+                  name: (identifier)))
+              (member_access_expression
+                expression: (identifier)
+                name: (identifier)))
+            (switch_expression_arm
+              (constant_pattern
+                (member_access_expression
+                  expression: (identifier)
+                  name: (identifier)))
+              (member_access_expression
+                expression: (identifier)
+                name: (identifier)))
+            (switch_expression_arm
+              (constant_pattern
+                (member_access_expression
+                  expression: (identifier)
+                  name: (identifier)))
+              (member_access_expression
+                expression: (identifier)
+                name: (identifier)))
+            (switch_expression_arm
+              (constant_pattern
+                (member_access_expression
+                  expression: (identifier)
+                  name: (identifier)))
+              (member_access_expression
+                expression: (identifier)
+                name: (identifier)))
+            (switch_expression_arm
+              (declaration_pattern
+                type: (implicit_type)
+                (discard))
+              (member_access_expression
+                expression: (identifier)
+                name: (identifier)))))))))
+
+================================================================================
+switch expression with when clause
+================================================================================
+
+string GetContextDisplayName(IDomainContext context) =>
+  context.Location switch
+  {
+    null => "Root",
+    var location when location.ToString() == "Local" => "Local",
+    _ => "Unknown"
+  };
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  (global_statement
+    (local_function_statement
+      type: (predefined_type)
+      name: (identifier)
+      parameters: (parameter_list
+        (parameter
+          type: (identifier)
+          name: (identifier)))
+      body: (arrow_expression_clause
+        (switch_expression
+          (member_access_expression
+            expression: (identifier)
+            name: (identifier))
+          (switch_expression_arm
+            (constant_pattern
+              (null_literal))
+            (string_literal
+              (string_literal_content)))
+          (switch_expression_arm
+            (declaration_pattern
+              type: (implicit_type)
+              name: (identifier))
+            (when_clause
+              (binary_expression
+                left: (invocation_expression
+                  function: (member_access_expression
+                    expression: (identifier)
+                    name: (identifier))
+                  arguments: (argument_list))
+                right: (string_literal
+                  (string_literal_content))))
+            (string_literal
+              (string_literal_content)))
+          (switch_expression_arm
+            (discard)
+            (string_literal
+              (string_literal_content))))))))
+
+================================================================================
 await Expression
 ================================================================================
 
